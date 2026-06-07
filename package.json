@@ -1,0 +1,22 @@
+{
+  "name": "lunch-buddy-web",
+  "version": "1.0.0",
+  "description": "A deployable static web prototype for company newcomer lunch discovery and buddy matching.",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "start": "vite --host 0.0.0.0",
+    "build": "echo 'Static site, no build step required.'"
+  },
+  "keywords": [
+    "lunch",
+    "buddy",
+    "newcomer",
+    "prototype",
+    "static-site"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "latest"
+  }
+}

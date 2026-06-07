@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>午饭搭子｜新人午餐发现与低压力社交</title>
+    <meta name="description" content="面向公司新人的午餐发现与低压力社交匹配网页，帮助新人发现公司附近1公里美食并匹配午饭搭子。" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">饭</div>
+          <div>
+            <strong>午饭搭子</strong>
+            <span>Lunch Buddy</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="主导航">
+          <button class="nav-item active" data-target="home">首页</button>
+          <button class="nav-item" data-target="taste">今日口味</button>
+          <button class="nav-item" data-target="restaurants">附近美食</button>
+          <button class="nav-item" data-target="match">午饭搭子</button>
+          <button class="nav-item" data-target="chat">聊天确认</button>
+          <button class="nav-item" data-target="review">打卡评价</button>
+          <button class="nav-item" data-target="profile">午饭人设</button>
+        </nav>
+
+        <div class="sidebar-card">
+          <p class="eyebrow">今日状态</p>
+          <h3 id="sidebarMode">还没选择</h3>
+          <p id="sidebarHint">先选择今天是自己吃，还是找个搭子一起吃。</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">新人友好 · 一公里美食 · 午餐弱关系</p>
+            <h1>从一顿舒服的午饭，开始认识公司附近和身边的人。</h1>
+          </div>
+          <button class="ghost-btn" data-target="profile">查看我的午饭人设</button>
+        </header>
+
+        <section class="page active" id="home">
+          <div class="hero-card">
+            <div class="hero-copy">
+              <span class="pill">入职 0–90 天新人专属</span>
+              <h2>今天想怎么吃？</h2>
+              <p>一个人也好，找个搭子也好，先用口味、距离、时间和社交偏好，找到最舒服的午餐方案。</p>
+              <div class="hero-actions">
+                <button class="primary-btn mode-btn" data-mode="solo">附近一人食</button>
+                <button class="secondary-btn mode-btn" data-mode="buddy">匹配午饭搭子</button>
+              </div>
+            </div>
+            <div class="lunch-orbit" aria-hidden="true">
+              <span>🍜</span><span>🥗</span><span>🍲</span><span>☕</span>
+              <div class="orbit-center">1km<br />美食圈</div>
+            </div>
+          </div>
+
+          <div class="quick-grid">
+            <article class="info-card">
+              <h3>先选今日口味</h3>
+              <p>清淡、重口、火锅、面食、轻食都可以，系统会优先推荐符合本次状态的餐厅。</p>
+            </article>
+            <article class="info-card">
+              <h3>再看附近餐厅</h3>
+              <p>默认筛选公司附近 1 公里内餐厅，展示距离、步行时间、人均、适合聊天程度。</p>
+            </article>
+            <article class="info-card">
+              <h3>轻量邀约搭子</h3>
+              <p>匹配不是相亲，而是一张午餐同行卡。支持快捷话术，降低发起邀约的心理压力。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" id="taste">
+          <div class="section-head">
+            <p class="eyebrow">Step 01</p>
+            <h2>今日口味偏好</h2>
+            <p>长期偏好放在“午饭人设”，这里记录你今天这一顿真正想吃什么。</p>
+          </div>
+
+          <div class="preference-layout">
+            <div class="panel">
+              <h3>今日口味强度</h3>
+              <div class="chip-group" data-group="tasteLevel">
+                <button class="chip selected">清淡一点</button>
+                <button class="chip">众口一点</button>
+                <button class="chip">重口一点</button>
+                <button class="chip">随机</button>
+              </div>
+
+              <h3>餐饮品类</h3>
+              <div class="chip-group multi" data-group="categories">
+                <button class="chip selected">炒菜</button>
+                <button class="chip">汤粉面</button>
+                <button class="chip">轻食</button>
+                <button class="chip selected">火锅</button>
+                <button class="chip">美式快餐</button>
+                <button class="chip">精致粤菜</button>
+                <button class="chip">东南亚菜</button>
+                <button class="chip">咖啡简餐</button>
+              </div>
+
+              <h3>预算和时间</h3>
+              <div class="form-grid">
+                <label>人均预算
+                  <select id="budgetSelect">
+                    <option>30元以下</option>
+                    <option selected>30–50元</option>
+                    <option>50–80元</option>
+                    <option>80元以上</option>
+                  </select>
+                </label>
+                <label>出发时间
+                  <select id="timeSelect">
+                    <option>立即出发</option>
+                    <option selected>12:20</option>
+                    <option>12:30</option>
+                    <option>13:00</option>
+                  </select>
+                </label>
+                <label>步行距离
+                  <select id="distanceSelect">
+                    <option>300m</option>
+                    <option>500m</option>
+                    <option selected>1km</option>
+                  </select>
+                </label>
+                <label>忌口
+                  <input id="avoidInput" value="不吃香菜，少油" />
+                </label>
+              </div>
+              <button class="primary-btn wide" id="generateBtn">生成午餐推荐</button>
+            </div>
+
+            <div class="summary-card">
+              <p class="eyebrow">系统将使用这些条件</p>
+              <h3 id="tasteSummaryTitle">火锅 / 炒菜 · 30–50元</h3>
+              <ul id="tasteSummary">
+                <li>午休时间与你的 12:00–14:00 重合</li>
+                <li>优先 1 公里内、步行 15 分钟以内餐厅</li>
+                <li>搭子模式会额外匹配社交偏好和预算</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="restaurants">
+          <div class="section-head inline-head">
+            <div>
+              <p class="eyebrow">Step 02</p>
+              <h2>公司附近 1 公里美食</h2>
+              <p>地图为原型占位，真实开发时可接入高德 / 腾讯 / 百度地图。</p>
+            </div>
+            <div class="filter-row">
+              <button class="filter active" data-filter="all">全部</button>
+              <button class="filter" data-filter="火锅">火锅</button>
+              <button class="filter" data-filter="轻食">轻食</button>
+              <button class="filter" data-filter="粉面">粉面</button>
+            </div>
+          </div>
+
+          <div class="restaurant-layout">
+            <div class="map-panel">
+              <div class="company-pin">公司</div>
+              <div class="radius-circle"></div>
+              <button class="map-pin pin-a" data-restaurant="潮发潮汕牛肉火锅">🍲</button>
+              <button class="map-pin pin-b" data-restaurant="芈重山老火锅">🌶️</button>
+              <button class="map-pin pin-c" data-restaurant="一碗好面">🍜</button>
+              <button class="map-pin pin-d" data-restaurant="绿盒轻食">🥗</button>
+              <div class="map-note">步行圈 · 1000m</div>
+            </div>
+            <div class="restaurant-list" id="restaurantList"></div>
+          </div>
+        </section>
+
+        <section class="page" id="match">
+          <div class="section-head inline-head">
+            <div>
+              <p class="eyebrow">Step 03</p>
+              <h2>午饭搭子匹配</h2>
+              <p>综合午休时间、今日口味、预算、社交偏好和办公范围推荐。</p>
+            </div>
+            <button class="ghost-btn" id="shufflePartner">换一位</button>
+          </div>
+
+          <div class="match-grid">
+            <div class="partner-card" id="partnerCard"></div>
+            <div class="match-rules panel">
+              <h3>本次匹配规则</h3>
+              <div class="score-row"><span>午休时间重合度</span><strong>30%</strong></div>
+              <div class="score-row"><span>今日口味一致度</span><strong>25%</strong></div>
+              <div class="score-row"><span>距离 / 办公地点</span><strong>15%</strong></div>
+              <div class="score-row"><span>社交偏好一致度</span><strong>15%</strong></div>
+              <div class="score-row"><span>预算区间一致度</span><strong>10%</strong></div>
+              <div class="score-row"><span>技能 / 兴趣破冰</span><strong>5%</strong></div>
+              <button class="primary-btn wide" id="inviteBtn">发起低压力邀约</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="chat">
+          <div class="section-head">
+            <p class="eyebrow">Step 04</p>
+            <h2>聊天与邀约确认</h2>
+            <p>用快捷话术确认餐厅、时间和见面点，减少“怎么开口”的尴尬。</p>
+          </div>
+
+          <div class="chat-layout">
+            <div class="chat-window">
+              <div class="chat-header">
+                <div class="avatar">林</div>
+                <div><strong>小林</strong><span>产品助理 · 想吃火锅</span></div>
+              </div>
+              <div class="messages" id="messages">
+                <div class="message other">我也想吃火锅，12:20 可以出发～</div>
+                <div class="message me">我看到这家离公司很近，要不要试试？</div>
+                <div class="message card-msg">潮发潮汕牛肉火锅 · 100m · 步行3分钟 · 人均¥65</div>
+              </div>
+              <div class="quick-talk">
+                <button class="quick">要不要吃这家？</button>
+                <button class="quick">12:20 楼下见？</button>
+                <button class="quick">这家评分不错</button>
+              </div>
+              <div class="chat-input">
+                <input id="chatInput" placeholder="输入消息，或使用上方快捷话术" />
+                <button id="sendMsg">发送</button>
+              </div>
+            </div>
+
+            <div class="confirm-card">
+              <p class="eyebrow">邀约确认卡</p>
+              <h3>潮发潮汕牛肉火锅</h3>
+              <p>今天 12:20 · 公司楼下集合 · 餐厅门口确认</p>
+              <div class="confirm-status" id="confirmStatus">待双方确认</div>
+              <button class="primary-btn wide" id="confirmInvite">确认邀约</button>
+              <button class="text-btn">修改时间 / 换一家</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="review">
+          <div class="section-head">
+            <p class="eyebrow">Step 05</p>
+            <h2>到店打卡与午餐评价</h2>
+            <p>完成一次午餐后，偏好会沉淀到下一次推荐。</p>
+          </div>
+
+          <div class="review-grid">
+            <div class="checkin-card panel">
+              <h3>当前午餐</h3>
+              <p>潮发潮汕牛肉火锅</p>
+              <p>搭子：小林 · 12:20</p>
+              <div class="check-badge" id="checkBadge">待打卡</div>
+              <button class="primary-btn wide" id="checkinBtn">我已到店</button>
+            </div>
+
+            <div class="panel">
+              <h3>餐厅评价</h3>
+              <div class="stars" data-stars="restaurant"><button>★</button><button>★</button><button>★</button><button>★</button><button>★</button></div>
+              <label>体验标签
+                <select>
+                  <option>适合聊天</option><option>出餐快</option><option>适合一人食</option><option>排队较久</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="panel">
+              <h3>搭子评价</h3>
+              <div class="stars" data-stars="partner"><button>★</button><button>★</button><button>★</button><button>★</button><button>★</button></div>
+              <label>是否下次再约
+                <select>
+                  <option>愿意下次再约</option><option>看情况</option><option>暂不再约</option>
+                </select>
+              </label>
+              <label class="checkbox-line"><input type="checkbox" /> 双方同意后交换联系方式</label>
+              <button class="secondary-btn wide" id="submitReview">提交评价</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="profile">
+          <div class="section-head">
+            <p class="eyebrow">我的长期偏好</p>
+            <h2>午饭人设</h2>
+            <p>用于长期推荐，不会默认暴露手机号、微信号和真实工位。</p>
+          </div>
+
+          <div class="profile-grid">
+            <div class="profile-card panel">
+              <div class="big-avatar">程</div>
+              <h3>新人小程</h3>
+              <p>设计部 · 入职第 7 天</p>
+              <span class="pill">午休 12:00–14:00</span>
+            </div>
+            <div class="panel tag-panel">
+              <h3>口味偏好</h3>
+              <span>火锅</span><span>汤粉面</span><span>清淡</span><span>咖啡简餐</span>
+              <h3>社交偏好</h3>
+              <span>轻聊天</span><span>不聊太多工作</span><span>可聊设计</span>
+              <h3>技能树</h3>
+              <span>PPT</span><span>AI工具</span><span>摄影</span><span>空间设计</span>
+            </div>
+            <div class="panel favorite-panel">
+              <h3>收藏餐厅</h3>
+              <ul id="favoriteList"></ul>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="data/restaurants.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
